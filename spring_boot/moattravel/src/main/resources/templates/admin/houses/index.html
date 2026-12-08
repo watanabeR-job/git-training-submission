@@ -17,7 +17,7 @@
 	</head>
 	<body>
 		<div class="moattravel-wrapper">
-	
+
 			<!-- ヘッダー -->
 			<nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm moattravel-navbar">
 				<div class="container moattravel-container">
@@ -58,13 +58,13 @@
 										<td th:text="${house.getPostalCode()}"></td>
 										<td th:text="${house.getAddress()}"></td>
 										<td th:text="${house.getPhoneNumber()}"></td>
-										<td><a href="#">詳細</a></td>
+										<td><a th:href="@{/admin/houses/__${house.getId()}__}">詳細</a></td>
 									</tr>
 								</tbody>
 							</table>
-									
-							<!--ページネーション-->
-							<div th:if="${housePage.getTotalPages() >1}" class="d-flex justify-content-center">
+
+							<!-- ページネーション -->
+							<div th:if="${housePage.getTotalPages() > 1}" class="d-flex justify-content-center">
 								<nav aria-label="民宿一覧ページ">
 									<ul class="pagination">
 										<li class="page-item">
@@ -76,7 +76,7 @@
 											<a th:unless="${i == housePage.getNumber()}" th:href="@{/admin/houses(page = ${i}, keyword = ${keyword})}" class="page-link moattravel-page-link" th:text="${i + 1}"></a>
 										</li>
 										<li class="page-item">
-											<span th:if="${housePage.isLast()}" class="page-linkdisabled">次</span>
+											<span th:if="${housePage.isLast()}" class="page-link disabled">次</span>
 											<a th:unless="${housePage.isLast()}" th:href="@{/admin/houses(page = ${housePage.getNumber() + 1}, keyword = ${keyword})}" class="page-link moattravel-page-link">次</a>
 										</li>
 									</ul>
@@ -84,9 +84,9 @@
 							</div>
 						</div>
 					</div>
-				</div>		
+				</div>
 			</main>
-	
+
 			<!-- フッター -->
 			<footer>
 				<div class="d-flex justify-content-center align-items-center h-100">
