@@ -1,22 +1,23 @@
 <!DOCTYPE html>
-<html xmlns:th="https://www.thymeleaf.org">
+<html xmlns:th="https://thymeleaf.org">
 
 <head>
-	<div th:replace="~{fragment::meta}"></div>
-	<div th:replace="~{fragment::styles}"></div>
+	<div th:replace="~{fragment :: meta}"></div>
+	<div th:replace="~{fragment :: styles}"></div>
 	<title>民宿一覧</title>
 </head>
 
 <body>
 	<div class="moattravel-wrapper">
-
 		<!-- ヘッダー -->
-		<div th:replace="~{fragment::header}"></div>
+		<div th:replace="~{fragment :: header}"></div>
+
 		<main>
 			<div class="container pt-4 pb-5 moattravel-container">
 				<div class="row justify-content-center">
 					<div class="col-xxl-9 col-xl-10 col-lg-11">
 						<h1 class="mb-4 text-center">民宿一覧</h1>
+
 						<div class="d-flex justify-content-between align-items-end flex-wrap">
 							<form method="get" th:action="@{/admin/houses}" class="mb-3">
 								<div class="input-group">
@@ -25,8 +26,10 @@
 									<button type="submit" class="btn text-white shadow-sm moattravel-btn">検索</button>
 								</div>
 							</form>
-							<a href="#" class="btn text-white shadow-sm mb-3 moattravel-btn">登録</a>
+							<a th:href="@{/admin/houses/register}"
+								class="btn text-white shadow-sm mb-3 moattravel-btn">登録</a>
 						</div>
+
 						<table class="table">
 							<thead>
 								<tr>
@@ -39,7 +42,7 @@
 								</tr>
 							</thead>
 							<tbody>
-								<tr th:each="house:${housePage}">
+								<tr th:each="house : ${housePage}">
 									<td th:text="${house.getId()}"></td>
 									<td th:text="${house.getName()}"></td>
 									<td th:text="${house.getPostalCode()}"></td>
@@ -60,7 +63,7 @@
 											th:href="@{/admin/houses(page = ${housePage.getNumber() - 1}, keyword = ${keyword})}"
 											class="page-link moattravel-page-link">前</a>
 									</li>
-									<li th:each="i:${#numbers.sequence(0, housePage.getTotalPages() - 1)}"
+									<li th:each="i : ${#numbers.sequence(0, housePage.getTotalPages() - 1)}"
 										class="page-item">
 										<span th:if="${i == housePage.getNumber()}"
 											class="page-link active moattravel-active" th:text="${i + 1}"></span>
@@ -83,9 +86,10 @@
 		</main>
 
 		<!-- フッター -->
-		<div th:replace="~{fragment::footer}"></div>
+		<div th:replace="~{fragment :: footer}"></div>
 	</div>
-	<div th:replace="~{fragment::scripts}"></div>
+
+	<div th:replace="~{fragment :: scripts}"></div>
 </body>
 
 </html>

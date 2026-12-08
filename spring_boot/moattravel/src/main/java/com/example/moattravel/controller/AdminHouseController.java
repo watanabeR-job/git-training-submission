@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.moattravel.entity.House;
+import com.example.moattravel.form.HouseRegisterForm;
 import com.example.moattravel.repository.HouseRepository;
 
 @Controller
@@ -31,6 +32,7 @@ public class AdminHouseController
 			@RequestParam(name = "keyword", required = false) String keyword)
 	{
 		Page<House> housePage;
+		
 		if (keyword != null && !keyword.isEmpty())
 		{
 			housePage = houseRepository.findByNameLike("%" + keyword + "%", pageable);
@@ -42,6 +44,7 @@ public class AdminHouseController
 		
 		model.addAttribute("housePage", housePage);
 		model.addAttribute("keyword", keyword);
+		
 		return "admin/houses/index";
 	}
 	
@@ -49,7 +52,16 @@ public class AdminHouseController
 	public String show(@PathVariable(name = "id") Integer id, Model model)
 	{
 		House house = houseRepository.getReferenceById(id);
+		
 		model.addAttribute("house", house);
+		
 		return "admin/houses/show";
+	}
+	
+	@GetMapping("/register")
+	public String register(Model model)
+	{
+		model.addAttribute("houseRegisterForm", new HouseRegisterForm());
+		return "admin/houses/register";
 	}
 }
