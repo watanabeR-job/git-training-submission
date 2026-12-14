@@ -39,6 +39,9 @@ public class SignupEventListener
 		mailMessage.setTo(recipientAddress);
 		mailMessage.setSubject(subject);
 		mailMessage.setText(message + "\n" + confirmationUrl);
-		javaMailSender.send(mailMessage);
+		
+		System.out.println(confirmationUrl); // コンソールに認証URLを表示
+		// javaMailSender.send(mailMessage); // Gmail設定をスキップするため一時停止
+	
 	}
 }
