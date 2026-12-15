@@ -15,13 +15,10 @@ import com.example.moattravel.repository.HouseRepository;
 
 @Controller
 @RequestMapping("/houses")
-public class HouseController
-{
+public class HouseController {
 	private final HouseRepository houseRepository;
 
-
-	public HouseController(HouseRepository houseRepository)
-	{
+	public HouseController(HouseRepository houseRepository) {
 		this.houseRepository = houseRepository;
 	}
 
@@ -31,53 +28,33 @@ public class HouseController
 			@RequestParam(name = "price", required = false) Integer price,
 			@RequestParam(name = "order", required = false) String order,
 			@PageableDefault(page = 0, size = 10, sort = "id", direction = Direction.ASC) Pageable pageable,
-			Model model)
-	{
+			Model model) {
 		Page<House> housePage;
 
-		if (keyword != null && !keyword.isEmpty())
-		{
-			if (order != null && order.equals("priceAsc"))
-			{
+		if (keyword != null && !keyword.isEmpty()) {
+			if (order != null && order.equals("priceAsc")) {
 				housePage = houseRepository.findByNameLikeOrAddressLikeOrderByPriceAsc("%" + keyword + "%",
 						"%" + keyword + "%", pageable);
-			}
-			else
-			{
+			} else {
 				housePage = houseRepository.findByNameLikeOrAddressLikeOrderByCreatedAtDesc("%" + keyword + "%",
 						"%" + keyword + "%", pageable);
 			}
-		}
-		else if (area != null && !area.isEmpty())
-		{
-			if (order != null && order.equals("priceAsc"))
-			{
+		} else if (area != null && !area.isEmpty()) {
+			if (order != null && order.equals("priceAsc")) {
 				housePage = houseRepository.findByAddressLikeOrderByPriceAsc("%" + area + "%", pageable);
-			}
-			else
-			{
+			} else {
 				housePage = houseRepository.findByAddressLikeOrderByCreatedAtDesc("%" + area + "%", pageable);
 			}
-		}
-		else if (price != null)
-		{
-			if (order != null && order.equals("priceAsc"))
-			{
+		} else if (price != null) {
+			if (order != null && order.equals("priceAsc")) {
 				housePage = houseRepository.findByPriceLessThanEqualOrderByPriceAsc(price, pageable);
-			}
-			else
-			{
+			} else {
 				housePage = houseRepository.findByPriceLessThanEqualOrderByCreatedAtDesc(price, pageable);
 			}
-		}
-		else
-		{
-			if (order != null && order.equals("priceAsc"))
-			{
+		} else {
+			if (order != null && order.equals("priceAsc")) {
 				housePage = houseRepository.findAllByOrderByPriceAsc(pageable);
-			}
-			else
-			{
+			} else {
 				housePage = houseRepository.findAllByOrderByCreatedAtDesc(pageable);
 			}
 		}
