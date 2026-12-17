@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="https://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html xmlns:th="https[://]www.thymeleaf.org" xmlns:sec="http[://]www.thymeleaf.org/extras/spring-security">
 
 <head>
 	<div th:replace="~{fragment :: meta}"></div>
@@ -27,7 +27,10 @@
 
 						<h1 class="mb-4 text-center">予約内容確認</h1>
 
-						<div th:object="${reservationRegisterForm}">
+						<!-- モック用：決済ボタン押下時に stripe.js からこのフォームを送信する -->
+						<form id="paymentForm" method="post"
+							th:action="@{/houses/__${house.getId()}__/reservations/create}"
+							th:object="${reservationRegisterForm}">
 							<input type="hidden" th:field="*{houseId}">
 							<input type="hidden" th:field="*{userId}">
 							<input type="hidden" th:field="*{checkinDate}">
@@ -84,10 +87,10 @@
 							</div>
 
 							<div class="d-flex justify-content-center">
-								<button id="paymentButton"
+								<button type="button" id="paymentButton"
 									class="btn text-white shadow-sm w-100 moattravel-btn">決済する</button>
 							</div>
-						</div>
+						</form>
 					</div>
 				</div>
 			</div>
@@ -98,7 +101,9 @@
 	</div>
 
 	<div th:replace="~{fragment :: scripts}"></div>
-	<script src="https://js.stripe.com/v3"></script>
+	<!-- 本番用Stripe.js（モック動作時は通信エラー防止のためコメントアウト）
+		<script src="https[://]https://stripe.com"></script>
+		-->
 	<script th:inline="javascript">
 		const sessionId = /*[[${sessionId}]]*/"sessionId";
 	</script>

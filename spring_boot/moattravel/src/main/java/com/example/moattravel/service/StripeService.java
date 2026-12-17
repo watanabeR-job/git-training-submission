@@ -9,13 +9,13 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import com.example.moattravel.form.ReservationRegisterForm;
-import com.stripe.Stripe;
-import com.stripe.exception.StripeException;
 import com.stripe.model.Event;
 import com.stripe.model.StripeObject;
 import com.stripe.model.checkout.Session;
-import com.stripe.param.checkout.SessionCreateParams;
 import com.stripe.param.checkout.SessionRetrieveParams;
+// import com.stripe.Stripe;
+// import com.stripe.exception.StripeException;
+// import com.stripe.param.checkout.SessionCreateParams;
 
 @Service
 public class StripeService
@@ -35,6 +35,15 @@ public class StripeService
 	public String createStripeSession(String houseName, ReservationRegisterForm reservationRegisterForm,
 			HttpServletRequest httpServletRequest)
 	{
+		// ==========================================
+		// モック処理（Stripe通信をせずダミーのセッションIDを返す）
+		// ==========================================
+		return "mock_session_id";
+
+		// ==========================================
+		// 本来のStripe決済セッション作成処理
+		// ==========================================
+		/*
 		Stripe.apiKey = stripeApiKey;
 		String              requestUrl = new String(httpServletRequest.getRequestURL());
 		SessionCreateParams params     = SessionCreateParams.builder()
@@ -67,7 +76,7 @@ public class StripeService
 			e.printStackTrace();
 			return "";
 		}
-
+		*/
 	}
 
 	// セッションから予約情報を取得し、ReservationServiceクラスを介してデータベースに登録する

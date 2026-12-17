@@ -1,6 +1,7 @@
 package com.example.moattravel.controller;
 
 import java.time.LocalDate;
+import java.util.Map;
 
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -17,6 +18,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.moattravel.entity.House;
@@ -122,11 +124,19 @@ public class ReservationController
 		return "reservations/confirm";
 	}
 
-	/*
-	 * @PostMapping("/houses/{id}/reservations/create") public String
-	 * create(@ModelAttribute ReservationRegisterForm reservationRegisterForm) {
-	 * reservationService.create(reservationRegisterForm);
-	 * 
-	 * return "redirect:/reservations?reserved"; }
-	 */
+	// ==========================================
+	// モック処理：擬似決済完了後に予約をデータベースへ登録する
+	// ==========================================
+	@PostMapping("/houses/{id}/reservations/create")
+	public String create(@ModelAttribute ReservationRegisterForm reservationRegisterForm)
+	{
+		Map<String, String> paymentIntentObject = Map.of("houseId", reservationRegisterForm.getHouseId().toString(),
+				"userId", reservationRegisterForm.getUserId().toString(), "checkinDate",
+				reservationRegisterForm.getCheckinDate(), "checkoutDate", reservationRegisterForm.getCheckoutDate(),
+				"numberOfPeople", reservationRegisterForm.getNumberOfPeople().toString(), "amount",
+				reservationRegisterForm.getAmount().toString());
+		reservationService.create(paymentIntentObject);
+
+		return "redirect:/reservations?reserved";
+	}
 }
