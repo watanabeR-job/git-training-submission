@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.moattravel.entity.House;
+import com.example.moattravel.form.HouseRegisterForm;
 import com.example.moattravel.repository.HouseRepository;
 
 @Controller
@@ -66,6 +67,15 @@ public class AdminHouseController
 		model.addAttribute("house", house);
 
 		return "admin/houses/show";
+	}
+
+	// new民宿フォーム入力
+	@GetMapping("/register")
+	public String register(Model model)
+	{
+		// 空のフォームを用意
+		model.addAttribute("houseRegisterForm", new HouseRegisterForm());
+		return "admin/houses/register";
 	}
 
 }
