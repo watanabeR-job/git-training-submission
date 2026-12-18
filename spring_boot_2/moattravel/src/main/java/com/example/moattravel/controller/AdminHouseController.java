@@ -8,6 +8,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.moattravel.entity.House;
 import com.example.moattravel.repository.HouseRepository;
@@ -30,14 +31,26 @@ public class AdminHouseController
 	// @PageableDefault ページ情報
 	@GetMapping
 	public String index(Model model,
-			@PageableDefault(page = 0, size = 10, sort = "id", direction = Direction.ASC) Pageable pageable)
+			@PageableDefault(page = 0, size = 10, sort = "id", direction = Direction.ASC) Pageable pageable,
+			@RequestParam(name = "keyword", required = false) String keyword)
 	{
 		// ページング実装
 		// List -> Page
-		Page<House> housePage = houseRepository.findAll(pageable);
+		Page<House> housePage;
+
+		// キーワードがない（or 初回起動）か
+		if (keyword != null && !keyword.isEmpty())
+		{
+			housePage = houseRepository.findByNameLike("%" + keyword + "%", pageable);
+		}
+		else
+		{
+			housePage = houseRepository.findAll(pageable);
+		}
 
 		// ビュー（Thymeleaf）から参照する名前でモデルへ格納
 		model.addAttribute("housePage", housePage);
+		model.addAttribute("keyword", keyword);
 
 		return "admin/houses/index";
 	}
