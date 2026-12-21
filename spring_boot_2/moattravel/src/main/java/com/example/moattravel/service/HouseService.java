@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.example.moattravel.entity.House;
+import com.example.moattravel.form.HouseEditForm;
 import com.example.moattravel.form.HouseRegisterForm;
 import com.example.moattravel.repository.HouseRepository;
 
@@ -51,6 +52,39 @@ public class HouseService
 		house.setAddress(houseRegisterForm.getAddress());
 		house.setPhoneNumber(houseRegisterForm.getPhoneNumber());
 
+		houseRepository.save(house);
+	}
+
+	// 民泊データの更新処理
+	@Transactional
+	public void update(HouseEditForm houseEditForm)
+	{
+		// 元データ取得
+		House         house     = houseRepository.getReferenceById(houseEditForm.getId());
+		
+		// 新画像ファイル名取得
+		MultipartFile imageFile = houseEditForm.getImageFile();
+
+		// 実際の画像ファイル探索
+		if (!imageFile.isEmpty())
+		{
+			String imageName       = imageFile.getOriginalFilename();
+			String hashedImageName = generateNewFileName(imageName);
+			Path   filePath        = Paths.get("src/main/resources/static/storage/" + hashedImageName);
+			copyImageFile(imageFile, filePath);
+			house.setImageName(hashedImageName);
+		}
+
+		// 更新
+		house.setName(houseEditForm.getName());
+		house.setDescription(houseEditForm.getDescription());
+		house.setPrice(houseEditForm.getPrice());
+		house.setCapacity(houseEditForm.getCapacity());
+		house.setPostalCode(houseEditForm.getPostalCode());
+		house.setAddress(houseEditForm.getAddress());
+		house.setPhoneNumber(houseEditForm.getPhoneNumber());
+
+		// 保存
 		houseRepository.save(house);
 	}
 

@@ -114,9 +114,9 @@ public class AdminHouseController
 	public String edit(@PathVariable(name = "id") Integer id, Model model)
 	{
 		// 元データを取得
-		House         house         = houseRepository.getReferenceById(id);
-		String        imageName     = house.getImageName();
-		
+		House  house     = houseRepository.getReferenceById(id);
+		String imageName = house.getImageName();
+
 		// 元データを設定
 		HouseEditForm houseEditForm = new HouseEditForm(house.getId(), house.getName(), null, house.getDescription(),
 				house.getPrice(), house.getCapacity(), house.getPostalCode(), house.getAddress(),
@@ -127,5 +127,25 @@ public class AdminHouseController
 		model.addAttribute("houseEditForm", houseEditForm);
 
 		return "admin/houses/edit";
+	}
+
+	// 民泊データの更新
+	@PostMapping("/{id}/update")
+	public String update(@ModelAttribute @Validated HouseEditForm houseEditForm, BindingResult bindingResult,
+			RedirectAttributes redirectAttributes)
+	{
+		// エラー
+		if (bindingResult.hasErrors())
+		{
+			// フォーム編集画面へ
+			return "admin/houses/edit";
+		}
+
+		// 更新処理
+		houseService.update(houseEditForm);
+		redirectAttributes.addFlashAttribute("successMessage", "民宿情報を編集しました。");
+
+		// 一覧へ
+		return "redirect:/admin/houses";
 	}
 }
