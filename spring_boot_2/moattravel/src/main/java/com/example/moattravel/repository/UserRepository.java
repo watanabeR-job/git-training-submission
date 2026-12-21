@@ -6,5 +6,6 @@ import com.example.moattravel.entity.User;
 
 public interface UserRepository extends JpaRepository<User, Integer>
 {
-	
+	// メアドと完全一致SQL生成
+	public User findByEmail(String email);
 }

@@ -1,0 +1,46 @@
+package com.example.moattravel.security;
+
+import java.util.ArrayList;
+import java.util.Collection;
+
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Service;
+
+import com.example.moattravel.entity.User;
+import com.example.moattravel.repository.UserRepository;
+
+// セキュリティのサービス（実務系）担当
+@Service
+public class UserDetailsServiceImpl implements UserDetailsService
+{
+	private final UserRepository userRepository;
+
+
+	public UserDetailsServiceImpl(UserRepository userRepository)
+	{
+		this.userRepository = userRepository;
+	}
+
+	// ユーザーデータを取得
+	@Override
+	public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException
+	{
+		try
+		{
+			// ユーザーデータを取得
+			User                         user         = userRepository.findByEmail(email);
+			String                       userRoleName = user.getRole().getName();
+			Collection<GrantedAuthority> authorities  = new ArrayList<>();
+			authorities.add(new SimpleGrantedAuthority(userRoleName));
+			return new UserDetailsImpl(user, authorities);
+		}
+		catch (Exception e)
+		{
+			throw new UsernameNotFoundException("ユーザーが見つかりませんでした。");
+		}
+	}
+}
