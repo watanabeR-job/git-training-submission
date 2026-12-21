@@ -6,5 +6,6 @@ import com.example.moattravel.entity.Role;
 
 public interface RoleRepository extends JpaRepository<Role, Integer>
 {
-	
+	// 名前一致検索
+	public Role findByName(String name);
 }
