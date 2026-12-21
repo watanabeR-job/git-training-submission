@@ -148,4 +148,16 @@ public class AdminHouseController
 		// 一覧へ
 		return "redirect:/admin/houses";
 	}
+
+	// 民泊データ削除
+	@PostMapping("/{id}/delete")
+	public String delete(@PathVariable(name = "id") Integer id, RedirectAttributes redirectAttributes)
+	{
+		houseRepository.deleteById(id);
+
+		redirectAttributes.addFlashAttribute("successMessage", "民宿を削除しました。");
+
+		// 一覧へ
+		return "redirect:/admin/houses";
+	}
 }
