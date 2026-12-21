@@ -63,6 +63,11 @@
 
 						</div>
 
+						<!-- 一時メッセージ -->
+						<div th:if="${successMessage}" class="alert alert-info">
+						    <span th:text="${successMessage}"></span>
+						</div>
+						
 						<table class="table">
 							<thead>
 								<tr>
