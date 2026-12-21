@@ -16,6 +16,7 @@ public class AuthController
 		return "auth/login";
 	}
 
+	// 新規登録
 	@GetMapping("/signup")
 	public String signup(Model model)
 	{
