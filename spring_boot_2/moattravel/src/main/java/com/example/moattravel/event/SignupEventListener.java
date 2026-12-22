@@ -44,6 +44,12 @@ public class SignupEventListener
 		mailMessage.setTo(recipientAddress);
 		mailMessage.setSubject(subject);
 		mailMessage.setText(message + "\n" + confirmationUrl);
-		javaMailSender.send(mailMessage);
+		//javaMailSender.send(mailMessage);
+		
+		// モック処理
+		System.out.println("To: " + mailMessage.getTo());
+		System.out.println("Subject: " + mailMessage.getSubject());
+		System.out.println("Text: " + mailMessage.getText());
+		
 	}
 }
